@@ -336,7 +336,7 @@
   // только ВК: копируем готовую фразу, ссылка сама открывает чат в новой вкладке
   $("[data-pick-vk]").forEach((a) => a.addEventListener("click", async () => {
     const brand = ((document.querySelector(".s-bar__brand") || {}).textContent || "").trim();
-    const text = "Здравствуйте! Хочу записаться" + (brand ? " в «" + brand + "»" : "") + ". Оттенок - " + pick.shade.toLowerCase() + ", форма - " + pick.shape.toLowerCase() + ".";
+    const text = "Здравствуйте! Хочу записаться" + (brand ? " в \"" + brand + "\"" : "") + ". Оттенок - " + pick.shade.toLowerCase() + ", форма - " + pick.shape.toLowerCase() + ".";
     try { await navigator.clipboard.writeText(text); } catch (_) {}
     $("[data-pick-copied]").forEach((n) => { n.hidden = false; setTimeout(() => (n.hidden = true), 8000); });
   }));
